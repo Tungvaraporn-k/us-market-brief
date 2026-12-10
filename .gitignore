@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets (API keys)
+.env
+*.key
+
+# Generated output
+*_result.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
