@@ -1,0 +1,29 @@
+name: daily brief
+
+on:
+  schedule:
+    - cron: "30 1 * * 2-6"   # 01:30 UTC Tue-Sat = 08:30 Bangkok, the morning after each US trading day
+  workflow_dispatch:          # adds a "Run workflow" button to run it by hand
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run market brief
+        shell: bash
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python market_brief.py | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: us-market-brief
+          path: us_market_brief_result.json
